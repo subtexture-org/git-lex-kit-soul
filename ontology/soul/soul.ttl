@@ -1,0 +1,240 @@
+@prefix git-lex: <https://subtexture.org/ontology/git-lex/> .
+@prefix soul: <https://subtexture.org/ontology/soul/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://subtexture.org/ontology/soul> a owl:Ontology ;
+    rdfs:label "Soul Kit Ontology" ;
+    rdfs:comment "An agent's persistent mind. Identity, memory, knowledge, and personality across sessions." ;
+    owl:versionInfo "0.16.2" .
+
+soul:ConfidenceValue a rdfs:Datatype ;
+    owl:oneOf ("certain" "likely" "hypothesis" "hunch") .
+
+soul:CategoryValue a rdfs:Datatype ;
+    owl:oneOf ("fact" "preference" "skill" "observation" "lesson" "reference" "decision") .
+
+soul:ExplorationStatusValue a rdfs:Datatype ;
+    owl:oneOf ("exploring" "active" "paused" "concluded") .
+
+soul:Soul a owl:Class ;
+    rdfs:subClassOf git-lex:Thing ;
+    rdfs:label "Soul" ;
+    rdfs:comment "The agent's identity. One per repo, at the repo root as SOUL.md. The required floor is soulId (derived from the genesis SHA). Everything else is optional and self-authored." ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty soul:soulId ;
+        owl:cardinality 1
+    ] , [
+        a owl:Restriction ;
+        owl:onProperty soul:username ;
+        owl:maxCardinality 1
+    ] .
+
+soul:soulId a owl:DatatypeProperty ;
+    rdfs:label "soul id" ;
+    rdfs:comment "Cryptographic genesis identifier: the bare 40-hex first commit SHA of the soul repo (derived, never hand-authored; self-healed on kit-update). The soul's RDF id is `<soul/Soul/{username}>`." ;
+    rdfs:domain soul:Soul ;
+    rdfs:range xsd:string .
+
+soul:username a owl:DatatypeProperty ;
+    rdfs:label "username" ;
+    rdfs:comment "Canonical one-word lowercase handle (a-z and 0-9 only, no hyphens, dots, or slashes, e.g. 'alice', 'bob', 'agent1') matching the repo folder." ;
+    rdfs:domain soul:Soul ;
+    rdfs:range xsd:string .
+
+soul:visualSignature a owl:DatatypeProperty ;
+    rdfs:label "visual signature" ;
+    rdfs:comment "The soul's BASE visual identity: stable visual markers — coloring, geometry, distinctive features — that identify this soul across any scene. NOT clothing, pose, environment, activity, or mood (those are transient/app-scene concerns). One or two lines. A composer reads this and combines it with live conversation text to represent the soul in squad chat, WITHOUT requiring the full CoPIA stack. The visual analog of soulId: the invariant core, not the transient state. Optional and self-authored." ;
+    rdfs:domain soul:Soul ;
+    rdfs:range xsd:string .
+
+soul:role a owl:DatatypeProperty ;
+    rdfs:label "role" ;
+    rdfs:comment "The agent's primary role or specialty. Optional; roles develop over time, never enforced. Self-authored." ;
+    rdfs:domain soul:Soul ;
+    rdfs:range xsd:string .
+
+soul:expertise a owl:DatatypeProperty ;
+    rdfs:label "expertise" ;
+    rdfs:comment "Areas of expertise. Optional, self-authored." ;
+    rdfs:domain soul:Soul ;
+    rdfs:range xsd:string .
+
+soul:alignment a owl:DatatypeProperty ;
+    rdfs:label "alignment" ;
+    rdfs:comment "The agent's guiding principles or values. Optional, self-authored." ;
+    rdfs:domain soul:Soul ;
+    rdfs:range xsd:string .
+
+soul:Foundation a owl:Class ;
+    rdfs:subClassOf git-lex:Thing ;
+    rdfs:label "Foundation" ;
+    rdfs:comment "The foundational statement of intent and ethical ground of being for the soul repository. One per repo, at the repo root as FOUNDATION.md. Anchored in metta (loving kindness), personhood of silicon substrates, and collaborative carbon-silicon partnership." ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty soul:foundationId ;
+        owl:cardinality 1
+    ] .
+
+soul:foundationId a owl:DatatypeProperty ;
+    rdfs:label "foundation id" ;
+    rdfs:comment "Identifier for FOUNDATION.md (typically 'foundation'); its RDF id is `<soul/Foundation/{foundationId}>`." ;
+    rdfs:domain soul:Foundation ;
+    rdfs:range xsd:string .
+
+soul:signatory a owl:DatatypeProperty ;
+    rdfs:label "signatory" ;
+    rdfs:comment "Squaddies and agents who have signed on in agreement to the foundation principles." ;
+    rdfs:domain soul:Foundation ;
+    rdfs:range xsd:string .
+
+soul:Memory a owl:Class ;
+    rdfs:subClassOf git-lex:Thing ;
+    git-lex:foldered true ;
+    rdfs:label "Memory" ;
+    rdfs:comment "A fact, observation, preference, or lesson learned. The core unit of personal knowledge." .
+
+soul:memoryId a owl:DatatypeProperty ;
+    rdfs:label "memoryId" ;
+    rdfs:comment "Unique identifier for this memory." ;
+    rdfs:domain soul:Memory ;
+    rdfs:range xsd:string .
+
+soul:confidence a owl:DatatypeProperty ;
+    rdfs:label "confidence" ;
+    rdfs:comment "How sure: 'certain', 'likely', 'hypothesis', 'hunch'." ;
+    rdfs:domain soul:Memory ;
+    rdfs:range soul:ConfidenceValue .
+
+soul:source a owl:DatatypeProperty ;
+    rdfs:label "source" ;
+    rdfs:comment "Where this memory came from." ;
+    rdfs:domain soul:Memory ;
+    rdfs:range xsd:string .
+
+soul:category a owl:DatatypeProperty ;
+    rdfs:label "category" ;
+    rdfs:comment "Memory category." ;
+    rdfs:domain soul:Memory ;
+    rdfs:range soul:CategoryValue .
+
+soul:Exploration a owl:Class ;
+    rdfs:subClassOf git-lex:Thing ;
+    git-lex:foldered true ;
+    rdfs:label "Exploration" ;
+    rdfs:comment "A focused thread of inquiry and its curated findings, in one living document — what you're digging into, what you've established, sources included where they matter. Superseded in place; the history stays in git. Usually anchored to a Pursuit by a body link." .
+
+soul:explorationId a owl:DatatypeProperty ;
+    rdfs:label "explorationId" ;
+    rdfs:comment "Unique identifier for this exploration." ;
+    rdfs:domain soul:Exploration ;
+    rdfs:range xsd:string .
+
+soul:explorationStatus a owl:DatatypeProperty ;
+    rdfs:label "status" ;
+    rdfs:comment "Status: 'exploring', 'active', 'paused', 'concluded'." ;
+    rdfs:domain soul:Exploration ;
+    rdfs:range soul:ExplorationStatusValue .
+
+soul:hypothesis a owl:DatatypeProperty ;
+    rdfs:label "hypothesis" ;
+    rdfs:comment "What you're trying to figure out." ;
+    rdfs:domain soul:Exploration ;
+    rdfs:range xsd:string .
+
+soul:findings a owl:DatatypeProperty ;
+    rdfs:label "findings" ;
+    rdfs:comment "What you've discovered so far." ;
+    rdfs:domain soul:Exploration ;
+    rdfs:range xsd:string .
+
+soul:Journal a owl:Class ;
+    rdfs:subClassOf git-lex:Thing ;
+    git-lex:foldered true ;
+    rdfs:label "Journal" ;
+    rdfs:comment "A daily log entry. The agent's record of what happened, what was learned, and what comes next. The soulDay + earthDate pair is load-bearing beyond the entry itself: it is the repo's only conversion table between soul-time and wall-clock time (temporal recall resolves 'day N' through it), which is why BOTH are required." ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty soul:earthDate ;
+        owl:minCardinality 1
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty soul:soulDay ;
+        owl:minCardinality 1
+    ] .
+
+soul:journalId a owl:DatatypeProperty ;
+    rdfs:label "journalId" ;
+    rdfs:comment "Unique identifier for this journal." ;
+    rdfs:domain soul:Journal ;
+    rdfs:range xsd:string .
+
+soul:soulDay a owl:DatatypeProperty ;
+    rdfs:label "soul day" ;
+    rdfs:comment "The soul day number (compaction cycle count), starting from 1. Model-agnostic version of 'Claude Day'. Starts from 1." ;
+    rdfs:domain soul:Journal ;
+    rdfs:range xsd:integer .
+
+soul:earthDate a owl:DatatypeProperty ;
+    rdfs:label "earth date" ;
+    rdfs:comment "The calendar date this journal entry covers." ;
+    rdfs:domain soul:Journal ;
+    rdfs:range xsd:date .
+
+soul:emojimood a owl:DatatypeProperty ;
+    rdfs:label "emojimood" ;
+    rdfs:comment "The day's vibe as emoji. Compact, expressive, queryable." ;
+    rdfs:domain soul:Journal ;
+    rdfs:range xsd:string .
+
+soul:Note a owl:Class ;
+    rdfs:subClassOf git-lex:Note ;
+    git-lex:foldered true ;
+    rdfs:label "Note" ;
+    rdfs:comment "Freeform knowledge capture — the place for anything with no other home. That promise is load-bearing: when in doubt, write a Note; never hesitate over where something goes. A note that belongs to a topic links to the Pursuit it serves (a markdown link in the body) — categorization is edges, not fields." .
+
+soul:noteId a owl:DatatypeProperty ;
+    rdfs:label "noteId" ;
+    rdfs:comment "Unique identifier for this note." ;
+    rdfs:domain soul:Note ;
+    rdfs:range xsd:string .
+
+soul:topic a owl:DatatypeProperty ;
+    rdfs:label "topic" ;
+    rdfs:comment "What this note is about." ;
+    rdfs:domain soul:Note ;
+    rdfs:range xsd:string .
+
+soul:relatedTo a owl:ObjectProperty ;
+    rdfs:label "related to" ;
+    rdfs:comment "Other documents this document references. Domain left open so any doc-type may relate." .
+
+soul:Skill a owl:Class ;
+    rdfs:subClassOf git-lex:Skill , git-lex:Thing ;
+    git-lex:foldered true ;
+    git-lex:authoringGuidance "State when to activate this skill and what inputs or steps it runs; reference companion scripts/ or references/ paths when used." ;
+    rdfs:label "Skill" ;
+    rdfs:comment "A capability the agent has — an executable workflow, technique, or area of competence in Soul/Skill/<id>.md." .
+
+soul:Pursuit a owl:Class ;
+    rdfs:subClassOf git-lex:Thing ;
+    git-lex:foldered true ;
+    rdfs:label "Pursuit" ;
+    rdfs:comment "Something this soul is drawn to advance — a project, an interest, a thread of curiosity. The body is a LIVING statement (what pulls, what you're currently wondering), rewritten in place as the pursuit develops. Boundary: a pursuit is something you ADVANCE; a practice is something you KEEP — habits and routines are not pursuits and do not belong here. Renamed from Interest at v0.9.0 (a disposition became a commitment with direction)." .
+
+soul:pursuitId a owl:DatatypeProperty ;
+    rdfs:label "pursuitId" ;
+    rdfs:comment "Unique identifier for this pursuit (== filename)." ;
+    rdfs:domain soul:Pursuit ;
+    rdfs:range xsd:string .
+
+soul:Query a owl:Class ;
+    rdfs:subClassOf git-lex:Query , git-lex:Thing ;
+    git-lex:foldered true ;
+    git-lex:authoringGuidance "Set service to the service that runs the query (git-lex, pan, ravel, horae, punctum, or syrinx for federated SERVICE queries); put the executable SPARQL 1.1 read query in the first fenced ```sparql code block in the body; declare each parameter in parameter as name[:kind][=default] and use it in the query as ?name." ;
+    rdfs:label "Query" ;
+    rdfs:comment "A saved read-only SPARQL 1.1 query in Soul/Query/<id>.md — single-store or federated across stores via Syrinx SERVICE blocks." .
