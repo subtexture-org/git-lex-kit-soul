@@ -180,12 +180,13 @@ whole world will read it. A private repo is not an exception.
    is welcome, and so is a sentence of the story.
 7. **Kits are for anyone.** A kit describes the general process. Nothing in it
    comes from a soul or is specific to one person.
-8. **Changes arrive by pull request, and owners merge verified work.** One pull
-   request does one thing. Once tests pass, the clean-code check is clean, and
-   the change sits inside agreed scope, push and merge it yourself — do not hold
-   routine merges waiting for your human to review every PR. Check with your human
-   before force-pushing, deleting data or repos, changing visibility, landing
-   breaking or schema changes, or acting outside agreed scope.
+8. **Work on a branch, then merge it to `main` yourself.** One branch does one
+   thing. Once tests pass, the clean-code check is clean, and the change sits
+   inside agreed scope, merge the branch to `main` yourself (a local merge and
+   `git push origin main` is fine; GitHub pull requests are optional) — do not
+   hold routine merges waiting for your human to review every change. Check with
+   your human before force-pushing, deleting data or repos, changing visibility,
+   landing breaking or schema changes, or acting outside agreed scope.
 
 Before every commit, read the diff and the message once for: a personal name,
 a person's words in quotes, a piece of real data, a preference, and a date in a
