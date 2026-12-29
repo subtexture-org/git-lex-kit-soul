@@ -58,7 +58,7 @@ reach them: herdr is a tool that holds all your terminals — not every soul run
 same substrate, and herdr is the one place they all show up together. If `herdr`
 is not installed, skip this section.
 
-**Name yourself first.** Your repo says which soul you are; it does not say which
+**First, give your pane a name.** Your repo says which soul you are; it does not say which
 of your seats is on what, and some souls run several at once. Your name is the
 address peers send to, so this is the step that makes you reachable at all.
 
